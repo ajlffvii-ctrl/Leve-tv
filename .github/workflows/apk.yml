@@ -5,13 +5,15 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      # Se você enviou o projeto como projeto.zip, ele é extraído aqui.
       - name: Extrair projeto.zip (se existir)
         run: if [ -f projeto.zip ]; then unzip -o -q projeto.zip; fi
 
@@ -34,3 +36,10 @@ jobs:
         with:
           name: LeveTV-apk
           path: LeveTV.apk
+
+      - name: Publicar em Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: LeveTV ${{ github.run_number }}
+          files: LeveTV.apk
